@@ -1,13 +1,9 @@
-import { useState } from "react";
-
-import "./App.css";
-
-function App() {
-  const [count, setCount] = useState(0);
-
-  return <>
-    <p className=" bg-red-700">hello</p>
-  </>;
-}
+const App = () => {
+  return (
+    <div className="h-screen text-5xl" data-theme="coffee">
+      
+    </div>
+  );
+};
 
 export default App;
