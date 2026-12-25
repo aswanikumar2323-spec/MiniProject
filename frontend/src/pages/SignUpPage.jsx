@@ -1,14 +1,24 @@
 import React, { useState } from "react";
 import { ShipWheelIcon } from "lucide-react";
 import { Link } from "react-router";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+import { signup } from "../lib/api.js";
 const SignUpPage = () => {
   const [signupData, setSignupData] = useState({
     fullName: "",
     email: "",
     password: "",
   });
+  const queryClient = useQueryClient();
+  const {mutate:signupMutation,isPending,error}=useMutation({
+    mutationKey:["signup"],
+    mutationFn:signup,
+    onSuccess:()=>queryClient.invalidateQueries({queryKey:["authUser"]})
+  })
   const handleSignup = (e) => {
     e.preventDefault();
+    signupMutation(signupData)
   };
   return (
     <div
@@ -24,6 +34,15 @@ const SignUpPage = () => {
               RealSight
             </span>
           </div>
+
+          {/*Error message if any */}
+          {error&&
+            <div className="alert alert-error mb-4"> 
+              <span>
+                  {error.response?.data?.message || "Something went wrong"}
+              </span>
+            </div>
+          }
           <div className="w-full">
             <form onSubmit={handleSignup}>
               <div className="space-y-4">
@@ -113,7 +132,11 @@ const SignUpPage = () => {
                   </div>
                 </div>
                 <button className="btn btn-primary w-full" type="submit">
-                  Create Account
+                  {isPending?(<>
+                    <span className="loading loading-spinner loding-xs"></span>Loading...
+                  </>):(<>
+                    "Create Account"
+                  </>)}
                 </button>
                 <div className="text-center mt-4">
                   <p className="text-sm">
