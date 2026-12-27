@@ -137,7 +137,7 @@ const SignUpPage = () => {
                   </>):(<>
                     "Create Account"
                   </>)}
-                </button>
+                </button>   
                 <div className="text-center mt-4">
                   <p className="text-sm">
                     Already have an account?{" "}
