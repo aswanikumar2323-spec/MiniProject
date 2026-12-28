@@ -135,7 +135,7 @@ const SignUpPage = () => {
                   {isPending?(<>
                     <span className="loading loading-spinner loding-xs"></span>Loading...
                   </>):(<>
-                    "Create Account"
+                    Create Account
                   </>)}
                 </button>   
                 <div className="text-center mt-4">
