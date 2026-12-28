@@ -11,21 +11,23 @@ import Layout from "./components/Layout.jsx";
 import PageLoader from "./components/PageLoader.jsx";
 
 import useAuthUser from "./hooks/useAuthUser.js";
+import { useThemeStore } from "./store/useThemeStore.js";
 const App = () => {
 
+  
   const {isLoading,user:authUser}=useAuthUser()
 
   const isAuthenticated= Boolean(authUser)
   const isOnboarded = authUser?.isOnboarded
-
+  const theme = useThemeStore((state) => state.theme);
   if(isLoading) return <PageLoader/>
-  console.log({isLoading});
+  // console.log({isLoading});
  
   
-  
+ 
 
   return (
-    <div className="h-screen" data-theme="coffee">
+    <div className="h-screen" data-theme={theme}>
       <Routes>
         <Route path="/" element={isAuthenticated && isOnboarded?(<Layout showSidebar={true}><HomePage /></Layout>):(<Navigate to={!isAuthenticated?"/login":"/onboarding"} />)} />
         <Route path="/signup" element={!isAuthenticated ? <SignUpPage />:<Navigate to={

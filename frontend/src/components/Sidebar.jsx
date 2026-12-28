@@ -1,5 +1,5 @@
 import React from "react";
-import useAuthUser from "../hooks/useAuthUser";
+import useAuthUser from "../hooks/useAuthUser.js";
 import { useLocation } from "react-router";
 import { BellIcon, HomeIcon, ShipWheelIcon, UserIcon } from "lucide-react";
 import { Link } from "react-router";
@@ -37,8 +37,8 @@ const Sidebar = () => {
           <span>Friends</span>
         </Link>
         <Link
-          to="/notification"
-          className={`btn btn-ghost justify-start w-full gap-3 px-3 normal-case ${currentPath === "/notification" ? "btn-active" : ""}`}
+          to="/notifications"
+          className={`btn btn-ghost justify-start w-full gap-3 px-3 normal-case ${currentPath === "/notifications" ? "btn-active" : ""}`}
         >
           <BellIcon className="size-5 text-base-content opacity-70" />
           <span>Notification</span>
