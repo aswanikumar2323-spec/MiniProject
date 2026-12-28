@@ -3,6 +3,7 @@ import { EmiratiDirham, ShipWheelIcon } from 'lucide-react'
 import React, { useState } from 'react'
 import { login } from '../lib/api.js'
 import { Link } from 'react-router'
+import useLogin from '../hooks/useLogin.js'
 
 const LoginPage = () => {
   const [loginData,setLoginData]=useState({
@@ -10,16 +11,20 @@ const LoginPage = () => {
     password:"",
   })
 
-  const queryClient = useQueryClient()
-  const {mutate:loginMutation,isPending,error} = useMutation({
-    mutationFn:login,
-    onSuccess:()=>queryClient.invalidateQueries({queryKey:["authUser"]})
-  })
+  // const queryClient = useQueryClient()
+  // const {mutate:loginMutation,isPending,error} = useMutation({
+  //   mutationFn:login,
+  //   onSuccess:()=>queryClient.invalidateQueries({queryKey:["authUser"]})
+  // })
 
-  const handleLogin =(e)=>{
-    e.preventDefault();
-    loginMutation(loginData)
-  }
+const { loginMutation, isPending, error } = useLogin();
+
+const handleLogin = (e) => {
+  e.preventDefault();
+  loginMutation(loginData);
+};
+
+
   return (
     <div className='h-screen flex items-center justify-center p-4 sm:p-6 md:p-8'>
       <div className='border border-primary/25 flex flex-col lg:flex-row w-full max-w-5xl mx-auto bg-base-100 rounded-xl shadow-lg overflow-hidden'>
@@ -78,7 +83,7 @@ const LoginPage = () => {
                         Create one
                     </Link>
                   </p>
-                </div>
+                </div>                                       
 
               </div>
             </div>
