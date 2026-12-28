@@ -1,10 +1,10 @@
 import React from "react";
 import useAuthUser from "../hooks/useAuthUser.js";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import toast from "react-hot-toast";
+import toast, { LoaderIcon } from "react-hot-toast";
 import { completeOnboarding } from "../lib/api.js";
 import { useState } from "react";
-import { CameraIcon, ShuffleIcon } from "lucide-react";
+import { CameraIcon, MapPinIcon, ShipWheel, ShipWheelIcon, ShuffleIcon } from "lucide-react";
 import { LANGUAGES } from "../constants/index.js";
 const OnboardingPage = () => {
   const { user: authUser } = useAuthUser();
@@ -18,12 +18,15 @@ const OnboardingPage = () => {
     profilePic: authUser?.profilePic || "",
   });
 
-  const { mutate: onboardingMutation, isPending } = useMutation({
+  const { mutate: onboardingMutation, isPending} = useMutation({
     mutationFn: completeOnboarding,
     onSuccess: () => {
       toast.success("Profile onboarded successfully");
       queryClient.invalidateQueries({ queryKey: ["authUser"] });
     },
+    onError:(error)=>{
+      toast.error(error.response.data.message)
+    }
   });
 
   const handleSubmit = (e) => {
@@ -32,7 +35,10 @@ const OnboardingPage = () => {
   };
 
   const handleRandomAvatar=()=>{
-
+    const idx=Math.floor(Math.random()*100)+1;
+    const randomAvatar = `https://api.dicebear.com/11.x/avataaars/svg?seed=${idx}`;
+    setFormState({...formState,profilePic:randomAvatar})
+    toast.success("Random profile pic generated")
   }
 
   return (
@@ -119,8 +125,31 @@ const OnboardingPage = () => {
                   </select>
                 </div>
               </div>
+              
+              <div className="form-control">
+                    <label className="label">
+                      <span className="label-text">Location</span>
+                    </label>
+                    <div className="relative">
+                        <MapPinIcon className="absolute top-1/2 transform -translate-y-1/2 left-3 size-5 text-base-content opacity-70"/>
+                        <input type="text" name="location" value={formState.location} onChange={(e)=>setFormState({...formState,location:e.target.value})} className="input input-bordered w-full pl-10" placeholder="City, Country" 
+                        />
+                    </div>
 
+              </div>
 
+                <button className="btn btn-primary w-full" disabled={isPending} type="submit">
+                    {!isPending?(<>
+                      <ShipWheelIcon className="size-5 mr-2" />
+                      Complete Onboarding
+                    </>):(
+
+                      <>
+                      <LoaderIcon className="animate-spin size-5 mr-2" />
+                      Onboarding...
+                    </>
+                    )}
+                  </button>  
               
           </form>
         </div>

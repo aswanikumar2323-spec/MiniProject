@@ -25,9 +25,9 @@ export async function signup(req,res){
         if(existingUser){
             return res.status(400).json({message:"Email already exists, please use a different one"})
         }
-        const idx = Math.floor(Math.random()*2)+1
-        const randomAvatar = `/avatar/image${idx}.png`
-
+        const idx = Math.floor(Math.random()*100)+1
+        const randomAvatar = `https://api.dicebear.com/11.x/avataaars/svg?seed=${idx}`;
+        
         const newUser=new User({
             email,
             fullName,
