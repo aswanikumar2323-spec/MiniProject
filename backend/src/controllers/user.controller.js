@@ -47,9 +47,11 @@ export async function sendFriendRequest(req,res){
 
     //prevent sending request to yourself
 
-    if(myId===recipientId){
-      return res.status(400).json({message:"You can't send friend request to yourself"})
-    }
+    if (myId.toString() === recipientId.toString()) {
+  return res.status(400).json({
+    message: "You can't send friend request to yourself",
+  });
+}
 
     const recipient=await User.findById(recipientId)
 
@@ -94,7 +96,7 @@ export async function acceptFriendRequest(req,res){
   try{
     const {id:requestId} = req.params
 
-    const friendRequest = FriendRequest.findById(requestId)
+    const friendRequest =await FriendRequest.findById(requestId)
 
     if(!friendRequest){
       return res.status(404).json({message:"Friend request not found"})

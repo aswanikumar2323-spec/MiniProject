@@ -43,7 +43,7 @@ export async function getRecommendedUsers()
 {
 
   const response = await axiosInstance.get("/users")
-  return response.data
+  return response.data.recommendedUsers
   
 }
 

@@ -35,7 +35,7 @@ const FriendCard = ({friend}) => {
 
 export default FriendCard
 
-function getLanguageFlag(langauage){
+export function getLanguageFlag(langauage){
     if(!langauage) return null;
     const langLower = langauage.toLowerCase();
     const countryCode = LANGUAGE_TO_FLAG[langLower]
