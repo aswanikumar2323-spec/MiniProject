@@ -17,6 +17,8 @@
     "react-dom": "^19.3.1",
     "react-hot-toast": "^2.6.1",
     "react-router": "^8.5.5",
+    "stream-chat": "^10.9.0",
+    "stream-chat-react": "^15.3.0",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
