@@ -1,0 +1,189 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================
+   GLOBAL
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: inherit;
+}
+
+/* =====================================
+   STREAM CHAT
+===================================== */
+
+.str-chat {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+
+/* Main chat panel */
+.str-chat__channel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 24px;
+  background: linear-gradient(135deg, #c9e8c9, #b7e7bb);
+}
+
+/* Chat window */
+.str-chat__container {
+  width: 100%;
+  max-width: 1200px;
+  height: 85%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* =====================================
+   MESSAGE LIST
+===================================== */
+
+.str-chat__message-list {
+  min-height: 0;
+  padding: 16px;
+  background: #fff;
+}
+
+/* =====================================
+   THREAD PANEL
+===================================== */
+
+.str-chat__thread-container,
+.str-chat__thread {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.str-chat__thread {
+  border-left: 1px solid #e5e7eb;
+}
+
+/* =====================================
+   MESSAGE COMPOSER
+===================================== */
+
+.str-chat__message-composer {
+  flex-shrink: 0;
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+/* Keep both composers consistent */
+.str-chat__thread .str-chat__message-composer {
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+/* Text input */
+.str-chat__message-textarea,
+.rta__textarea {
+  background: transparent !important;
+  color: #1e293b !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  font-family: inherit;
+  resize: none !important;
+}
+
+/* Placeholder */
+.str-chat__message-textarea::placeholder,
+.rta__textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+/* Focus */
+.str-chat__message-textarea:focus,
+.rta__textarea:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Preserve Stream's send and attachment buttons.
+   Do not globally hide or restyle composer buttons. */
+
+/* File upload input */
+.str-chat__file-input {
+  cursor: pointer;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .str-chat__channel {
+    padding: 8px;
+  }
+
+  .str-chat__container {
+    height: 100%;
+    border-radius: 10px;
+  }
+
+  .str-chat__message-list {
+    padding: 10px;
+  }
+}
+
+/* Main chat composer */
+.main-message-composer {
+  background: #ffffff;
+  padding: 14px 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Thread composer */
+.thread-message-composer {
+  background: #ffffff;
+  padding: 14px 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Both composer text areas */
+.main-message-composer .str-chat__message-textarea,
+.thread-message-composer .str-chat__message-textarea {
+  background: transparent !important;
+  border: none !important;
+  color: #334155 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Both composer focus states */
+.main-message-composer:focus-within,
+.thread-message-composer:focus-within {
+  border-top-color: #c4b5fd;
+}

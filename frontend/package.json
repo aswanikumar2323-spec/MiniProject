@@ -10,18 +10,28 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.5",
+    "@stream-io/video-react-sdk": "^1.48.1",
+    "@tanstack/react-query": "^5.108.9",
+    "axios": "^1.23.0",
+    "lucide-react": "^1.96.0",
+    "miniproject": "file:..",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5"
+    "react-hot-toast": "^2.6.1",
+    "react-router": "^8.5.5",
+    "stream-chat": "^10.9.0",
+    "stream-chat-react": "^15.3.0",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
-    "autoprefixer": "^10.6.2",
+    "autoprefixer": "^10.7.1",
+    "daisyui": "^4.12.24",
     "oxlint": "^1.89.0",
-    "postcss": "^8.5.32",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
     "vite": "^8.3.5"
   }
 }
